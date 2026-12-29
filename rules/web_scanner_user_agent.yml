@@ -1,0 +1,25 @@
+title: User-Agent de Scanner Conhecido
+id: 8f2c1a10-4b6d-4e2a-9c01-000000000006
+status: test
+description: Detecta requisições com User-Agent de ferramentas de varredura conhecidas, indicando reconhecimento contra a aplicação.
+references:
+  - https://attack.mitre.org/techniques/T1595/
+author: Rafael Santos
+date: 2026-12-29
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+      - sqlmap
+      - nikto
+      - nmap
+      - masscan
+      - zgrab
+  condition: selection
+falsepositives:
+  - Varreduras autorizadas da própria equipe
+level: medium
+tags:
+  - attack.reconnaissance
+  - attack.t1595

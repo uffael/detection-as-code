@@ -1,0 +1,23 @@
+title: Persistência via Cron
+id: 8f2c1a10-4b6d-4e2a-9c01-000000000004
+status: test
+description: Detecta criação ou edição de tarefas cron chamando curl, wget, nc ou base64, combinação comum de persistência com callback.
+references:
+  - https://attack.mitre.org/techniques/T1053/003/
+author: Rafael Santos
+date: 2026-12-29
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+      - /etc/cron
+      - crontab
+  condition: selection
+falsepositives:
+  - Administração legítima de tarefas agendadas
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1053.003

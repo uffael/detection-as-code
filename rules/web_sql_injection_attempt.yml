@@ -1,0 +1,26 @@
+title: Tentativa de SQL Injection em URL
+id: 8f2c1a10-4b6d-4e2a-9c01-000000000005
+status: test
+description: Detecta padrões clássicos de SQL injection na query string de requisições web.
+references:
+  - https://attack.mitre.org/techniques/T1190/
+author: Rafael Santos
+date: 2026-12-29
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains:
+      - union select
+      - union+select
+      - or 1=1
+      - or+1=1
+      - information_schema
+      - sleep(
+  condition: selection
+falsepositives:
+  - Testes autorizados da própria equipe de segurança
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1190
